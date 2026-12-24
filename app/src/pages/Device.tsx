@@ -248,7 +248,7 @@ export default function DevicePage({
   const doExport = async () => {
     const path = await save({
       defaultPath: `${deviceLabel(device!.spec).split(" ").join("-")}.sharkfin.json`,
-      filters: [{ name: t("sharkfin config"), extensions: ["json"] }],
+      filters: [{ name: t("Keylab config"), extensions: ["json"] }],
     });
     if (!path) return;
     setTransferring(true);
@@ -264,7 +264,7 @@ export default function DevicePage({
   const doImport = async () => {
     const path = await open({
       multiple: false,
-      filters: [{ name: t("sharkfin config"), extensions: ["json"] }],
+      filters: [{ name: t("Keylab config"), extensions: ["json"] }],
     });
     if (typeof path !== "string") return;
     setTransferring(true);
@@ -414,17 +414,17 @@ export default function DevicePage({
               !canDraw(device.spec) &&
               !drawsElsewhere(device.spec) && (
               <p className="text-xs text-muted-foreground">
-                {t("sharkfin reads this display but cannot draw on it yet.")}
+                {t("Keylab reads this display but cannot draw on it yet.")}
               </p>
             )}
             {device.spec.screen && drawsElsewhere(device.spec) && (
               <p className="text-xs text-muted-foreground">
-                {t("sharkfin reads this display but cannot draw on it. The picture goes through a separate chip on this board.")}
+                {t("Keylab reads this display but cannot draw on it. The picture goes through a separate chip on this board.")}
               </p>
             )}
             {!device.spec.screen && (
               <p className="text-xs text-muted-foreground">
-                {t("sharkfin reads this display but cannot draw on it: its size is not recorded.")}
+                {t("Keylab reads this display but cannot draw on it: its size is not recorded.")}
               </p>
             )}
             <div className="pt-2">
@@ -478,7 +478,7 @@ export default function DevicePage({
             </>
           ) : (
             <p className="py-2 text-sm text-muted-foreground">
-              {t("This board's protocol family reports its switches in a layout sharkfin hasn't decoded, so they're hidden rather than shown wrong.")}
+              {t("This board's protocol family reports its switches in a layout Keylab hasn't decoded, so they're hidden rather than shown wrong.")}
             </p>
           )}
           <Row

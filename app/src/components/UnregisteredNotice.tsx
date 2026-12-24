@@ -45,7 +45,7 @@ export default function UnregisteredNotice({
       <span className="min-w-0 flex-1 text-muted-foreground">
         {device.readOnly
           ? t(
-              "sharkfin has no entry for this keyboard. It answers like a {family} board, so sharkfin can read it. Run setup to allow changes and get it working, and send a report so it gets an entry.",
+              "Keylab has no entry for this keyboard. It answers like a {family} board, so Keylab can read it. Run setup to allow changes and get it working, and send a report so it gets an entry.",
               { family },
             )
           : t(

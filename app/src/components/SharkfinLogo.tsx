@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: JR Lanteigne <root@dnim.dev>
+// SPDX-FileCopyrightText: 2026 iinze0
 // SPDX-License-Identifier: GPL-3.0-or-later
 export default function SharkfinLogo({ size = 24 }: { size?: number }) {
   return (
@@ -11,15 +12,7 @@ export default function SharkfinLogo({ size = 24 }: { size?: number }) {
       aria-label="Keylab"
       role="img"
     >
-      <rect width="64" height="64" rx="12" fill="#0e0e11" />
-      <path
-        d="M12 12h16c7 0 13 6 13 13v6c0 4-2 7-5 9l6 10h-9l-6-9h-6v9H12V12zm10 9v8h6c3 0 5-2 5-5s-2-3-5-3h-6z"
-        fill="#f5c518"
-      />
-      <path
-        d="M38 12l13 20-13 20h10l8-12 8 12h10l-13-20 13-20H59l-8 12-8-12H38z"
-        fill="#ffffff"
-      />
+      <rect width="64" height="64" rx="14" fill="#140e22"/><rect x="9" y="9" width="46" height="46" rx="11" fill="none" stroke="#a855f7" strokeWidth="3.5"/><path d="M24 20v24M42 20 28 32l14 12" fill="none" stroke="#f5f3ff" strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round"/>
     </svg>
   );
 }

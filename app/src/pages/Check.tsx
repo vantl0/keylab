@@ -315,7 +315,7 @@ export default function CheckPage({
         {state.step === "start" && (
           <div className="space-y-3 text-sm">
             <p>
-              {t("If your keyboard already does what you want on the other tabs, you do not need this. Setup is for a board sharkfin does not know, or one that behaves oddly.")}
+              {t("If your keyboard already does what you want on the other tabs, you do not need this. Setup is for a board Keylab does not know, or one that behaves oddly.")}
             </p>
             <p>
               <strong>{t("Cable only.")}</strong>{" "}
@@ -326,7 +326,7 @@ export default function CheckPage({
             </p>
             {spec.unregistered && (
               <p>
-                {t("sharkfin has no entry for this keyboard, so setup also asks a few questions and counts the profiles by switching through them. What you answer is kept for this keyboard and makes it work on this computer.")}
+                {t("Keylab has no entry for this keyboard, so setup also asks a few questions and counts the profiles by switching through them. What you answer is kept for this keyboard and makes it work on this computer.")}
               </p>
             )}
             <p>
@@ -400,7 +400,7 @@ export default function CheckPage({
             {!known ? (
               <>
                 <p>
-                  {t("sharkfin does not know which command set this keyboard speaks. It writes nothing to a board like that, so setup stops here.")}
+                  {t("Keylab does not know which command set this keyboard speaks. It writes nothing to a board like that, so setup stops here.")}
                 </p>
                 <Button
                   onClick={() => {
@@ -414,7 +414,7 @@ export default function CheckPage({
             ) : spec.unregistered ? (
               <>
                 <p>
-                  {t("Your keyboard answered as a {family} board. That is the board's own word: sharkfin has no entry for it yet.", { family })}
+                  {t("Your keyboard answered as a {family} board. That is the board's own word: Keylab has no entry for it yet.", { family })}
                 </p>
                 <p className="font-medium">
                   {t("Does this keyboard have magnetic switches, with an actuation point you can set?")}
@@ -992,7 +992,7 @@ function ColoursStep({
             {colour.answer === "cycling"
               ? t("Your keyboard reads the rainbow flag the other way round. The Lighting tab now knows.")
               : colour.answer === "solid"
-                ? t("Your keyboard reads the rainbow flag as sharkfin expected.")
+                ? t("Your keyboard reads the rainbow flag as Keylab expected.")
                 : t("No change was seen.")}{" "}
             {colour.restoredReadBack === false
               ? t("Your lighting went back out but did not read back the same.")
@@ -1136,7 +1136,7 @@ function ProfilesStep({
       <div className="space-y-4 text-sm">
         {grant}
         <p>
-          {t("sharkfin does not know how many profiles this keyboard has. Setup switches through them and back to find out, and reads the profile after each switch.")}
+          {t("Keylab does not know how many profiles this keyboard has. Setup switches through them and back to find out, and reads the profile after each switch.")}
         </p>
         <div className="flex gap-2">
           <Button onClick={find} disabled={busy || device.readOnly}>
@@ -1649,7 +1649,7 @@ function SwitchesStep({
           </p>
           {access === "read" && (
             <p className="text-muted-foreground">
-              {t("sharkfin has not read this keyboard's firmware for its switch settings. If the write reads back and you feel it, the Switches tab opens for this keyboard.")}
+              {t("Keylab has not read this keyboard's firmware for its switch settings. If the write reads back and you feel it, the Switches tab opens for this keyboard.")}
             </p>
           )}
           <div className="flex gap-2">
@@ -1851,7 +1851,7 @@ function DoneStep({
       w === null
         ? t("not tested")
         : w === "none"
-          ? t("none sharkfin can read")
+          ? t("none Keylab can read")
           : !w.wroteMin
             ? t("not tested")
             : w.unlocked === null

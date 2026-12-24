@@ -13,6 +13,14 @@ import { grantedDevices, requestDevice } from "./backend";
 type GateState = "checking" | "unpaired" | "paired";
 
 export default function ConnectGate() {
+  const [keyboard, setKeyboard] = useState(true);
+
+  useEffect(() => {
+    const onMode = (e: Event) => setKeyboard((e as CustomEvent<string>).detail === "keyboard");
+    window.addEventListener("keylab:mode", onMode);
+    return () => window.removeEventListener("keylab:mode", onMode);
+  }, []);
+
   const [state, setState] = useState<GateState>("checking");
 
   useEffect(() => {
@@ -30,7 +38,7 @@ export default function ConnectGate() {
     };
   }, []);
 
-  if (state !== "unpaired") return null;
+  if (!keyboard || state !== "unpaired") return null;
 
   return (
     <div className="pointer-events-none fixed inset-x-0 bottom-6 z-50 flex justify-center px-4">

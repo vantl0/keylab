@@ -902,7 +902,7 @@ export default function LayoutEditor({
               </div>
               {selectedKey.usage === null && (
                 <div className="text-xs text-muted-foreground">
-                  {selectedKey.note ? t("Printed on the stored picture, not a key sharkfin knows.") : t("Pick what is printed on it.")}
+                  {selectedKey.note ? t("Printed on the stored picture, not a key Keylab knows.") : t("Pick what is printed on it.")}
                 </div>
               )}
             </div>

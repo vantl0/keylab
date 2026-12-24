@@ -65,7 +65,7 @@ export default function PermissionNotice({ inputMonitoring, onRefresh }: {
     <div className="pointer-events-none fixed inset-x-0 bottom-6 z-50 flex justify-center px-4">
       <div className="pointer-events-auto rounded-xl bg-card px-4 py-3 shadow-lg ring-1 ring-foreground/10">
         <div className="flex max-w-xl flex-col gap-2 text-sm">
-          <p className="font-medium">{t("The keyboard is there, but sharkfin can't open it.")}</p>
+          <p className="font-medium">{t("The keyboard is there, but Keylab can't open it.")}</p>
           {inputMonitoring === "unknown" || inputMonitoring === "denied" ? (
             <>
               <p className="text-muted-foreground">
@@ -85,7 +85,7 @@ export default function PermissionNotice({ inputMonitoring, onRefresh }: {
                 </Button>
               </div>
               <p className="text-muted-foreground">
-                {t("If sharkfin is missing from the list, use the + button in Input Monitoring to add the app shown in Finder.")}
+                {t("If Keylab is missing from the list, use the + button in Input Monitoring to add the app shown in Finder.")}
               </p>
               {error && <p role="alert" className="text-destructive">{error}</p>}
             </>

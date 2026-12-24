@@ -9,6 +9,7 @@ export interface Colorway {
 }
 
 export const COLORWAYS: Colorway[] = [
+  { id: "violet", label: "Violet", dark: true, swatch: ["#0d0a14", "#a855f7"] },
   { id: "noir", label: "Noir", dark: true, swatch: ["#0c0c10", "#4f8cff"] },
   { id: "gold", label: "Gold", dark: true, swatch: ["#1c1814", "#e8b84a"] },
   { id: "jade", label: "Jade", dark: true, swatch: ["#0f1c18", "#2dd4bf"] },
@@ -23,7 +24,7 @@ export const COLORWAYS: Colorway[] = [
   { id: "forest", label: "Forest", dark: true, swatch: ["#0c1610", "#34d399"] },
 ];
 
-const KEY = "sharkfin.colorway";
+const KEY = "keylab.colorway";
 
 export function applyColorway(id: string) {
   const cw = COLORWAYS.find((c) => c.id === id) ?? COLORWAYS[0];

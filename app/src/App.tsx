@@ -1,5 +1,6 @@
 // SPDX-FileCopyrightText: JR Lanteigne <root@dnim.dev>
 // SPDX-FileCopyrightText: Shiroki Satsuki <me@shirok1.dev>
+// SPDX-FileCopyrightText: 2026 iinze0
 // SPDX-License-Identifier: GPL-3.0-or-later
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
@@ -13,6 +14,9 @@ import {
   Usb,
   Magnet,
   Mouse,
+  Gauge,
+  Crosshair,
+  LayoutGrid,
 } from "lucide-react";
 import {
   Select,
@@ -21,7 +25,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Separator } from "@/components/ui/separator";
 import { Toaster } from "@/components/ui/sonner";
 import { cn } from "@/lib/utils";
 import { t, LOCALES, locale, setLocale } from "@/lib/i18n";
@@ -48,7 +51,9 @@ import MacrosPage from "@/pages/Macros";
 import ContributePage from "@/pages/Contribute";
 import CheckPage from "@/pages/Check";
 import CheckIcon from "@/components/CheckIcon";
-import MousePage from "@/pages/Mouse";
+import MousePage, { type MouseTab } from "@/pages/Mouse";
+import { useMouse } from "@/lib/mouse/session";
+import { Segmented } from "@/components/Page";
 import SwitchesPage, { hasSwitches } from "@/pages/Switches";
 
 type Page =
@@ -59,8 +64,13 @@ type Page =
   | "switches"
   | "macros"
   | "settings"
-  | "contribute"
-  | "mouse";
+  | "contribute";
+
+const MOUSE_NAV: { id: MouseTab; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
+  { id: "overview", label: "Overview", icon: LayoutGrid },
+  { id: "sensitivity", label: "Sensitivity", icon: Crosshair },
+  { id: "performance", label: "Performance", icon: Gauge },
+];
 
 const readOnly = (d: ConnectedDevice) => d.readOnly;
 
@@ -91,7 +101,11 @@ export default function App() {
   const [scanning, setScanning] = useState(true);
   const guided = useRef<number | null>(null);
   const guidedUnknown = useRef<string | null>(null);
-  const touchStart = useRef<number | null>(null);
+  const [mouseTab, setMouseTab] = useState<MouseTab>("overview");
+  const mouse = useMouse(mode === "mouse");
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent("keylab:mode", { detail: mode }));
+  }, [mode]);
 
   useEffect(() => {
     if (device && readOnly(device) && guided.current !== device.deviceId) {
@@ -159,53 +173,29 @@ export default function App() {
     };
   }, [doScan]);
 
-  const onTouchStart = (e: React.TouchEvent) => {
-    touchStart.current = e.touches[0].clientX;
-  };
-  const onTouchEnd = (e: React.TouchEvent) => {
-    if (touchStart.current === null) return;
-    const dx = e.changedTouches[0].clientX - touchStart.current;
-    if (Math.abs(dx) > 60) {
-      setMode(dx < 0 ? "mouse" : "keyboard");
-    }
-    touchStart.current = null;
-  };
-
   return (
-    <div className="flex h-screen flex-col bg-background text-foreground" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
-      <div className="flex items-center justify-center gap-1 border-b bg-sidebar px-2 py-1.5">
-        <button
-          onClick={() => setMode("keyboard")}
-          className={cn(
-            "flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm transition-colors",
-            mode === "keyboard" ? "bg-sidebar-accent font-medium" : "text-muted-foreground hover:bg-sidebar-accent/50",
-          )}
-        >
-          <Keyboard className="h-4 w-4" /> Keyboard
-        </button>
-        <button
-          onClick={() => setMode("mouse")}
-          className={cn(
-            "flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm transition-colors",
-            mode === "mouse" ? "bg-sidebar-accent font-medium" : "text-muted-foreground hover:bg-sidebar-accent/50",
-          )}
-        >
-          <Mouse className="h-4 w-4" /> Mouse
-        </button>
-      </div>
+    <div className="flex h-screen flex-col bg-background text-foreground">
+      <header className="flex items-center justify-between gap-3 border-b bg-sidebar px-4 py-2">
+        <div className="flex items-center gap-2">
+          <span className="text-primary">
+            <SharkfinLogo size={24} />
+          </span>
+          <span className="font-mono text-lg font-bold tracking-tighter">keylab</span>
+        </div>
+        <Segmented
+          value={mode}
+          onChange={setMode}
+          options={[
+            ["keyboard", "Keyboard"],
+            ["mouse", "Mouse"],
+          ]}
+        />
+      </header>
 
-      {mode === "keyboard" ? (
-        <div className="flex flex-1 overflow-hidden">
-          <aside className="flex w-56 shrink-0 flex-col bg-sidebar">
-            <div className="flex items-center gap-2 px-4 py-4">
-              <span className="text-primary">
-                <SharkfinLogo size={26} />
-              </span>
-              <span className="font-mono text-lg font-bold tracking-tighter">Keylab</span>
-            </div>
-            <Separator />
+      <div className="flex flex-1 overflow-hidden">
+          <aside className="flex w-52 shrink-0 flex-col border-r bg-sidebar max-sm:w-40">
             <nav className="flex flex-col gap-1 p-2">
-              {NAV.filter(
+              {mode === "keyboard" && NAV.filter(
                 ({ id }) =>
                   (id !== "switches" || hasSwitches(device)) && (id !== "check" || needsCheck),
               ).map(
@@ -225,8 +215,39 @@ export default function App() {
                   </button>
                 ),
               )}
+              {mode === "mouse" &&
+                MOUSE_NAV.map(({ id, label, icon: Icon }) => (
+                  <button
+                    key={id}
+                    onClick={() => setMouseTab(id)}
+                    className={cn(
+                      "flex items-center gap-2 rounded-md px-3 py-2 text-sm transition-colors",
+                      mouseTab === id
+                        ? "bg-sidebar-accent font-medium text-sidebar-accent-foreground"
+                        : "text-muted-foreground hover:bg-sidebar-accent/50 hover:text-foreground",
+                    )}
+                  >
+                    <Icon className="h-4 w-4" />
+                    {label}
+                  </button>
+                ))}
             </nav>
             <div className="mt-auto space-y-2 p-3">
+              {mode === "mouse" ? (
+                <div className="flex items-center gap-2 rounded-xl bg-sidebar-accent/60 p-3">
+                  <Mouse className={cn("h-4 w-4 shrink-0", mouse.status ? "text-(--key-accent)" : "text-muted-foreground")} />
+                  <div className="min-w-0">
+                    <div className="truncate text-sm font-medium">{mouse.status?.name ?? "No device"}</div>
+                    <div className="truncate text-xs text-muted-foreground">
+                      {mouse.status
+                        ? mouse.status.batteryPercent === null
+                          ? "Connected"
+                          : `Battery ${mouse.status.batteryPercent}%`
+                        : "Connect by cable or receiver"}
+                    </div>
+                  </div>
+                </div>
+              ) : (
               <div className="rounded-xl bg-sidebar-accent/60 p-3">
                 <div className="flex items-center gap-2">
                   {device?.link === "receiver" ? (
@@ -275,6 +296,7 @@ export default function App() {
                   </div>
                 </div>
               </div>
+              )}
               <ColorwayPicker />
               <Select value={locale} onValueChange={setLocale}>
                 <SelectTrigger aria-label={t("Language")} className="h-8 w-full text-xs">
@@ -292,6 +314,12 @@ export default function App() {
           </aside>
 
           <main className="flex flex-1 flex-col overflow-hidden">
+            {mode === "mouse" ? (
+              <div className="flex-1 overflow-auto">
+                <MousePage mouse={mouse} tab={mouseTab} />
+              </div>
+            ) : (
+            <>
             {device && device.spec.unregistered ? (
               <UnregisteredNotice
                 device={device}
@@ -316,13 +344,10 @@ export default function App() {
                 <ContributePage device={device} unknown={unknown} onCheck={() => setPage("check")} />
               )}
             </div>
+            </>
+            )}
           </main>
-        </div>
-      ) : (
-        <div className="flex-1 overflow-hidden">
-          <MousePage />
-        </div>
-      )}
+      </div>
 
       {!device && openFailed && mode === "keyboard" && (
         <PermissionNotice inputMonitoring={inputMonitoring} onRefresh={doScan} />

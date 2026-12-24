@@ -15,7 +15,7 @@ export default function ColorwayPicker() {
 
   return (
     <TooltipProvider delayDuration={200}>
-      <div className="flex items-center justify-center gap-2 py-2">
+      <div className="flex flex-wrap items-center justify-center gap-2 py-2">
         {COLORWAYS.map((cw) => (
           <Tooltip key={cw.id}>
             <TooltipTrigger asChild>
@@ -26,7 +26,7 @@ export default function ColorwayPicker() {
                   setActive(cw.id);
                 }}
                 className={cn(
-                  "h-5 w-5 rounded-full border transition-transform hover:scale-125",
+                  "h-5 w-5 shrink-0 rounded-full border transition-transform hover:scale-125",
                   active === cw.id
                     ? "border-ring ring-2 ring-ring/40"
                     : "border-border",

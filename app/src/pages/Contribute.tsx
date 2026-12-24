@@ -153,7 +153,7 @@ export default function ContributePage({
       >
         {device?.spec.unregistered ? (
           <p className="text-sm text-muted-foreground">
-            {t("sharkfin does not know this board yet. It answers like a {family} board, so it can be used. A bundle adds it to the list.", { family: device.spec.family ?? "" })}
+            {t("Keylab does not know this board yet. It answers like a {family} board, so it can be used. A bundle adds it to the list.", { family: device.spec.family ?? "" })}
           </p>
         ) : (
           device?.readOnly && (
@@ -164,7 +164,7 @@ export default function ContributePage({
         )}
         {!device && unknown && unknown.deviceId !== null && (
           <p className="text-sm text-muted-foreground">
-            {t("sharkfin does not know this board yet. A bundle is the first step to adding it.")}
+            {t("Keylab does not know this board yet. A bundle is the first step to adding it.")}
           </p>
         )}
         {silent && (
@@ -174,7 +174,7 @@ export default function ContributePage({
         )}
         {!device && !unknown && (
           <p className="text-sm text-muted-foreground">
-            {t("sharkfin only sees a keyboard that exposes a settings interface it speaks. A board can be plugged in, typing fine, and still not appear here: it may use a protocol sharkfin has no driver for. Nothing can be collected from it from this page.")}
+            {t("Keylab only sees a keyboard that exposes a settings interface it speaks. A board can be plugged in, typing fine, and still not appear here: it may use a protocol Keylab has no driver for. Nothing can be collected from it from this page.")}
           </p>
         )}
 

@@ -133,7 +133,160 @@
     }
 }
 
-/* colorways restored - full themes in previous commits */
+/* colorways: each one tints the accent from its swatch */
+:root { --key-accent: var(--primary); }
+.dark[data-colorway="violet"] {
+  --background: #0d0a14;
+  --sidebar: color-mix(in oklab, #0d0a14 94%, #a855f7);
+  --card: color-mix(in oklab, #0d0a14 90%, #a855f7);
+  --popover: color-mix(in oklab, #0d0a14 90%, #a855f7);
+  --muted: color-mix(in oklab, #0d0a14 86%, #a855f7);
+  --accent: color-mix(in oklab, #0d0a14 82%, #a855f7);
+  --sidebar-accent: color-mix(in oklab, #0d0a14 80%, #a855f7);
+  --border: color-mix(in oklab, #a855f7 22%, transparent);
+  --primary: #a855f7;
+  --primary-foreground: #0b0b0f;
+  --ring: #a855f7;
+}
+.dark[data-colorway="noir"] {
+  --background: #0c0c10;
+  --sidebar: color-mix(in oklab, #0c0c10 94%, #4f8cff);
+  --card: color-mix(in oklab, #0c0c10 90%, #4f8cff);
+  --popover: color-mix(in oklab, #0c0c10 90%, #4f8cff);
+  --muted: color-mix(in oklab, #0c0c10 86%, #4f8cff);
+  --accent: color-mix(in oklab, #0c0c10 82%, #4f8cff);
+  --sidebar-accent: color-mix(in oklab, #0c0c10 80%, #4f8cff);
+  --border: color-mix(in oklab, #4f8cff 22%, transparent);
+  --primary: #4f8cff;
+  --primary-foreground: #0b0b0f;
+  --ring: #4f8cff;
+}
+.dark[data-colorway="gold"] {
+  --background: #1c1814;
+  --sidebar: color-mix(in oklab, #1c1814 94%, #e8b84a);
+  --card: color-mix(in oklab, #1c1814 90%, #e8b84a);
+  --popover: color-mix(in oklab, #1c1814 90%, #e8b84a);
+  --muted: color-mix(in oklab, #1c1814 86%, #e8b84a);
+  --accent: color-mix(in oklab, #1c1814 82%, #e8b84a);
+  --sidebar-accent: color-mix(in oklab, #1c1814 80%, #e8b84a);
+  --border: color-mix(in oklab, #e8b84a 22%, transparent);
+  --primary: #e8b84a;
+  --primary-foreground: #0b0b0f;
+  --ring: #e8b84a;
+}
+.dark[data-colorway="jade"] {
+  --background: #0f1c18;
+  --sidebar: color-mix(in oklab, #0f1c18 94%, #2dd4bf);
+  --card: color-mix(in oklab, #0f1c18 90%, #2dd4bf);
+  --popover: color-mix(in oklab, #0f1c18 90%, #2dd4bf);
+  --muted: color-mix(in oklab, #0f1c18 86%, #2dd4bf);
+  --accent: color-mix(in oklab, #0f1c18 82%, #2dd4bf);
+  --sidebar-accent: color-mix(in oklab, #0f1c18 80%, #2dd4bf);
+  --border: color-mix(in oklab, #2dd4bf 22%, transparent);
+  --primary: #2dd4bf;
+  --primary-foreground: #0b0b0f;
+  --ring: #2dd4bf;
+}
+.dark[data-colorway="rose"] {
+  --background: #1a1216;
+  --sidebar: color-mix(in oklab, #1a1216 94%, #f472b6);
+  --card: color-mix(in oklab, #1a1216 90%, #f472b6);
+  --popover: color-mix(in oklab, #1a1216 90%, #f472b6);
+  --muted: color-mix(in oklab, #1a1216 86%, #f472b6);
+  --accent: color-mix(in oklab, #1a1216 82%, #f472b6);
+  --sidebar-accent: color-mix(in oklab, #1a1216 80%, #f472b6);
+  --border: color-mix(in oklab, #f472b6 22%, transparent);
+  --primary: #f472b6;
+  --primary-foreground: #0b0b0f;
+  --ring: #f472b6;
+}
+:root[data-colorway="frost"] {
+  --background: #f4f7fa;
+  --primary: color-mix(in oklab, #60a5fa 70%, black);
+  --primary-foreground: #ffffff;
+  --ring: #60a5fa;
+}
+.dark[data-colorway="amber"] {
+  --background: #1f1610;
+  --sidebar: color-mix(in oklab, #1f1610 94%, #f59e0b);
+  --card: color-mix(in oklab, #1f1610 90%, #f59e0b);
+  --popover: color-mix(in oklab, #1f1610 90%, #f59e0b);
+  --muted: color-mix(in oklab, #1f1610 86%, #f59e0b);
+  --accent: color-mix(in oklab, #1f1610 82%, #f59e0b);
+  --sidebar-accent: color-mix(in oklab, #1f1610 80%, #f59e0b);
+  --border: color-mix(in oklab, #f59e0b 22%, transparent);
+  --primary: #f59e0b;
+  --primary-foreground: #0b0b0f;
+  --ring: #f59e0b;
+}
+.dark[data-colorway="neon"] {
+  --background: #0a0a12;
+  --sidebar: color-mix(in oklab, #0a0a12 94%, #22d3ee);
+  --card: color-mix(in oklab, #0a0a12 90%, #22d3ee);
+  --popover: color-mix(in oklab, #0a0a12 90%, #22d3ee);
+  --muted: color-mix(in oklab, #0a0a12 86%, #22d3ee);
+  --accent: color-mix(in oklab, #0a0a12 82%, #22d3ee);
+  --sidebar-accent: color-mix(in oklab, #0a0a12 80%, #22d3ee);
+  --border: color-mix(in oklab, #22d3ee 22%, transparent);
+  --primary: #22d3ee;
+  --primary-foreground: #0b0b0f;
+  --ring: #22d3ee;
+}
+:root[data-colorway="sage"] {
+  --background: #f0f4f0;
+  --primary: color-mix(in oklab, #4ade80 70%, black);
+  --primary-foreground: #ffffff;
+  --ring: #4ade80;
+}
+.dark[data-colorway="midnight"] {
+  --background: #0a0e1a;
+  --sidebar: color-mix(in oklab, #0a0e1a 94%, #818cf8);
+  --card: color-mix(in oklab, #0a0e1a 90%, #818cf8);
+  --popover: color-mix(in oklab, #0a0e1a 90%, #818cf8);
+  --muted: color-mix(in oklab, #0a0e1a 86%, #818cf8);
+  --accent: color-mix(in oklab, #0a0e1a 82%, #818cf8);
+  --sidebar-accent: color-mix(in oklab, #0a0e1a 80%, #818cf8);
+  --border: color-mix(in oklab, #818cf8 22%, transparent);
+  --primary: #818cf8;
+  --primary-foreground: #0b0b0f;
+  --ring: #818cf8;
+}
+.dark[data-colorway="coral"] {
+  --background: #1a1014;
+  --sidebar: color-mix(in oklab, #1a1014 94%, #fb7185);
+  --card: color-mix(in oklab, #1a1014 90%, #fb7185);
+  --popover: color-mix(in oklab, #1a1014 90%, #fb7185);
+  --muted: color-mix(in oklab, #1a1014 86%, #fb7185);
+  --accent: color-mix(in oklab, #1a1014 82%, #fb7185);
+  --sidebar-accent: color-mix(in oklab, #1a1014 80%, #fb7185);
+  --border: color-mix(in oklab, #fb7185 22%, transparent);
+  --primary: #fb7185;
+  --primary-foreground: #0b0b0f;
+  --ring: #fb7185;
+}
+:root[data-colorway="ice"] {
+  --background: #f8fafc;
+  --primary: color-mix(in oklab, #38bdf8 70%, black);
+  --primary-foreground: #ffffff;
+  --ring: #38bdf8;
+}
+.dark[data-colorway="forest"] {
+  --background: #0c1610;
+  --sidebar: color-mix(in oklab, #0c1610 94%, #34d399);
+  --card: color-mix(in oklab, #0c1610 90%, #34d399);
+  --popover: color-mix(in oklab, #0c1610 90%, #34d399);
+  --muted: color-mix(in oklab, #0c1610 86%, #34d399);
+  --accent: color-mix(in oklab, #0c1610 82%, #34d399);
+  --sidebar-accent: color-mix(in oklab, #0c1610 80%, #34d399);
+  --border: color-mix(in oklab, #34d399 22%, transparent);
+  --primary: #34d399;
+  --primary-foreground: #0b0b0f;
+  --ring: #34d399;
+}
+body {
+  background-image: radial-gradient(70rem 30rem at 100% -10rem, color-mix(in oklab, var(--primary) 14%, transparent), transparent);
+}
+
 
 @media (max-width: 768px) {
   .keylab-sidebar {

@@ -9,7 +9,7 @@ export default function ReadOnlyNotice({ onContribute }: { onContribute: () => v
     <div className="flex items-center gap-3 bg-primary/10 px-4 py-2 text-sm">
       <ShieldAlert className="h-4 w-4 shrink-0 text-muted-foreground" />
       <span className="min-w-0 flex-1 text-muted-foreground">
-        {t("Read-only: sharkfin doesn't know this board's command set yet.")}
+        {t("Read-only: Keylab doesn't know this board's command set yet.")}
       </span>
       <Button size="sm" variant="ghost" onClick={onContribute}>
         {t("Send a report")}

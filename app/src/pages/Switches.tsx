@@ -785,7 +785,7 @@ export default function SwitchesPage({ device }: { device: ConnectedDevice | nul
         {!writable && (
           <p className="mt-1 text-sm text-muted-foreground">
             {t(
-              "Read-only here: sharkfin has not read this board's firmware for its switch settings yet.",
+              "Read-only here: Keylab has not read this board's firmware for its switch settings yet.",
             )}
           </p>
         )}

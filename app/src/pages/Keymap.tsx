@@ -194,7 +194,7 @@ export default function KeymapPage({
       const inf = inference;
       if (inf)
         toast(t("Picture confirmed."), {
-          description: t("sharkfin has no telemetry, so it only learns about boards from what owners send in. Send this one in and it ships built in for everyone with this board."),
+          description: t("Keylab has no telemetry, so it only learns about boards from what owners send in. Send this one in and it ships built in for everyone with this board."),
           duration: 15000,
           action: { label: t("Send it in"), onClick: onContribute },
         });
@@ -370,7 +370,7 @@ export default function KeymapPage({
                           : t("Send what the board reports")}
                       </DropdownMenuItem>
                       <div className="px-2 pb-1.5 text-xs text-muted-foreground">
-                        {t("sharkfin has no telemetry, so it only learns about boards from what owners send in.")}
+                        {t("Keylab has no telemetry, so it only learns about boards from what owners send in.")}
                       </div>
                     </>
                   )}
